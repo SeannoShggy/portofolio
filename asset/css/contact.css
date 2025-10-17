@@ -1,0 +1,348 @@
+body {
+  margin: 0;
+  font-family: 'Instrument Serif', serif;
+  background-color: #005dce;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+/* ======== TITIK HUJAN ======== */
+.raindrop {
+  position: absolute;
+  top: 0;
+  width: 2px;                     /* tipis seperti air */
+  height: 15px;                   /* panjang tetesan */
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50px;
+  pointer-events: none;
+  animation: rainDown linear infinite;
+  filter: blur(0.4px);            /* lembut sedikit */
+}
+
+/* ======== ANIMASI JATUH DARI ATAS KE BAWAH ======== */
+@keyframes rainDown {
+  0% {
+    transform: translateY(-10vh); /* mulai dari atas layar */
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh); /* jatuh melewati bawah layar */
+    opacity: 0.2;
+  }
+}
+
+
+/* ================= GRID ================= */
+.parent {
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    height: 100vh;
+}
+
+/* ================= div1 (Background) ================= */
+.div1 {
+    grid-area: 1 / 1 / 6 / 6;
+    background-size: 200% 200%;
+    animation: gradientMove 10s ease infinite;
+    animation: fadeUp 2s ease forwards; 
+}
+
+
+/* ================= div2 (Navigasi) ================= */
+.div2 {
+  grid-area: 1 / 1 / 2 / 6;
+  position: relative;
+  z-index: 10;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.92); /* agak transparan biar lembut */
+  padding: 0 50px;
+  border-radius:  55px; /* sudut bawah membulat */
+  animation: fadeClear 1s ease forwards;
+  transition: all 0.3s ease;
+  margin: 20px 40px; /* jarak atas-bawah 20px, kiri-kanan auto (tengah) */
+  width: 85%; /* biar gak mepet ke pinggir layar */
+}
+@keyframes fadeClear {
+  from {
+    opacity: 0;
+    filter: blur(10px);    /* awalnya burem */
+    
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);       /* jadi jelas */
+    
+  }
+}
+
+
+
+.navbar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  padding: 0;
+  margin: 0;
+  font-family: "Comic Sans MS", cursive, sans-serif;
+}
+
+.menu li a {
+  text-decoration: none;
+  color: #005dce;
+  font-weight: 500;
+  transition: 0.3s;
+  padding: 8px 15px;
+  border-radius: 8px;
+}
+
+.menu li a:hover {
+  color: #fff;
+  background: #005dce;
+}
+
+.menu li a.active {
+  color: #fff;
+  background: #005dce;
+}
+
+.navbar-logo img {
+  margin-top: 35px;
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  margin-right: -108px;
+}
+
+
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+
+
+
+/* ===== TOMBOL MENU HAMBURGER ===== */
+.menu-toggle {
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+  color: #005dce;
+  transition: 0.3s;
+}
+
+.menu-toggle:hover {
+  transform: scale(1.2);
+}
+
+/* ======== RESPONSIVE NAVBAR ======== */
+@media (max-width: 900px) {
+  .navbar {
+    position: relative;
+    padding: 0 25px;
+  }
+
+  .navbar-logo img {
+  margin-right: -125px;
+}
+
+  /* Tombol hamburger muncul */
+  .menu-toggle {
+    display: block;
+  }
+
+  /* Menu utama disembunyikan dulu */
+  .menu {
+    position: fixed; /* biar nempel di layar bawah navbar */
+    top: 60px; /* turun pas di bawah navbar */
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(15px); /* efek kaca buram */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 25px 0;
+    display: none; /* disembunyikan dulu */
+    z-index: 999;
+    border-radius: 0 0 15px 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    animation: slideDown 0.3s ease;
+  }
+
+  /* Tampilkan menu ketika aktif */
+  .menu.active {
+    display: flex;
+  }
+
+  /* Animasi lembut saat muncul */
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Sosial media tetap di pojok kanan */
+  .social {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  
+}
+
+  .contact-section {
+  position: relative;
+  padding: 15px 20px 100px; /* bagian atas dikurangin biar naik */
+  overflow: hidden;
+  text-align: center;
+  color: #fff;
+  animation: fadeIn 1s ease-in;
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* posisinya di atas, bukan tengah */
+  align-items: center;
+
+}
+
+
+
+.contact-container {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  margin: 0 auto;
+  animation: slideUp 1s ease-in-out;
+}
+
+.contact-title {
+  font-size: 2.4em;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #ffcc00;
+}
+
+.contact-subtitle {
+  font-size: 1.2em;
+  color: #f2f2f2;
+  margin-bottom: 25px;
+}
+
+/* Kotak info transparan dengan efek kaca */
+.info-box {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 25px 30px;
+  margin-bottom: 30px;
+  backdrop-filter: blur(6px);
+  text-align: left;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.info-box:hover {
+  transform: scale(1.02);
+}
+
+.info-box p {
+  margin: 12px 0;
+  font-size: 1em;
+}
+
+.info-box i {
+  color: #ffcc00;
+  margin-right: 10px;
+}
+
+.info-box a {
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.info-box a:hover {
+  color: #ffcc00;
+}
+
+/* Tombol CTA glowing */
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background:  #ffcc00;
+  color: #005dce;
+  font-weight: 700;
+  font-size: 1.1em;
+  padding: 14px 30px;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 0 20px rgba(37, 211, 102, 0.6);
+  transition: 0.3s ease;
+  animation: pulse 2s infinite;
+}
+
+.cta-btn:hover {
+  background:  #ffcc00;
+  color: #000;
+  transform: translateY(-3px);
+}
+
+
+
+/* Animasi fade & slide */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+
+.fixed-footer {
+  position: fixed;
+  bottom: 15px;
+  right: 20px;
+  color: #ffffff;
+  font-size: 0.85em;
+  font-family: "Comic Sans MS", cursive, sans-serif;
+  z-index: 999;
+  text-align: right;
+  opacity: 0.8;
+  animation: fadeUp 2s ease forwards;
+}
+@media (max-width: 600px) {
+ .fixed-footer{
+    bottom: 15px;
+    font-size: 0.8rem;
+    padding: 8px 12px;
+  }
+}
+@media (max-width: 600px) {
+ .navbar-logo img {
+  width: 250px;
+  height: 250px;
+  margin-right: -78px;
+ 
+}
+}

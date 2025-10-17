@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ganti Warna Putih Jadi Hitam</title>
+  <style>
+    body {
+      background: #eee;
+    }
+    p {
+      color: white;
+      background: gray;
+      padding: 10px;
+    }
+    h2 {
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <p>Teks ini awalnya putih.</p>
+  <h2>Judul warna putih juga.</h2>
+  <button id="gantiWarna">Ubah warna putih jadi hitam</button>
+
+  <script>
+    document.getElementById("gantiWarna").addEventListener("click", function() {
+      const allElements = document.querySelectorAll("*");
+      allElements.forEach(el => {
+        const style = window.getComputedStyle(el);
+        const color = style.color;
+        const bg = style.backgroundColor;
+
+        // Ganti teks berwarna putih
+        if (color === "rgb(255, 255, 255)") {
+          el.style.color = "black";
+        }
+
+        // Ganti background putih
+        if (bg === "rgb(255, 255, 255)") {
+          el.style.backgroundColor = "black";
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

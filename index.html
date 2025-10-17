@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="asset/css/index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+   <link rel="icon" type="image/png" href="asset/img/logo_seanspace-removebg-preview.png">
+  </head>
+<body>
+    <div class="parent">
+        <!-- Background utama -->
+        <div class="div1"></div>
+        <!-- Navigasi kiri + ikon sosial kanan -->
+        <div class="div2">
+           <nav class="navbar">
+  <!-- Tombol hamburger (buat HP/tablet) -->
+  <div class="menu-toggle" id="menu-toggle">
+    <i class="fas fa-bars"></i>
+  </div>
+  <!-- Menu navigasi -->
+  <ul class="menu" id="menu">
+    <li><a href="#" class="active">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="service.html">Service</a></li>
+   
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <!-- logo -->
+   <div class="navbar-logo">
+    <img src="asset/img/logo_seanspace-removebg-preview.png" alt="Logo">
+  </div>
+
+</nav>
+</div>
+
+        <!-- Foto -->
+        <div class="div3">
+            <img src="asset/img/Seanno-removebg-preview.png" alt="Foto Profil">
+        </div>
+        <!-- Teks -->
+        <div class="div4">
+            <h2>
+                 <span>Welcome to</span>
+                 <span class="nama">Seanspace</span>
+            </h2>
+            <p>Sebuah Layanan Jasa yang Bergerak di Bidang Digital, Untuk Membantu Memenuhi Kebutuhan Anda</p>
+            <button>Info Lebih Lanjut</button>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Copyright © 2025 Seanspace </p>
+        </footer>
+        
+
+    </div>
+  <script>
+const numStars = 200; // jumlah total bintang
+
+for (let i = 0; i < numStars; i++) {
+  const star = document.createElement('div');
+  star.classList.add('star');
+
+  // posisi awal acak
+  star.style.top = Math.random() * 100 + '%';
+  star.style.left = Math.random() * 100 + '%';
+
+  // ukuran acak (2–6px)
+  const size = Math.random() * 4 + 2;
+  star.style.width = size + 'px';
+  star.style.height = size + 'px';
+
+  // delay acak supaya gak bareng animasinya
+  star.style.animationDelay = (Math.random() * 5) + 's';
+
+  // durasi gerak turun acak (biar gak semua sama)
+  const duration = Math.random() * 5 + 3;
+  star.style.animationDuration = duration + 's';
+
+  // opacity acak
+  star.style.opacity = Math.random() * 0.8 + 0.3;
+
+  document.body.appendChild(star);
+
+  // kalau sudah sampai bawah, reset ke atas lagi
+  star.addEventListener('animationiteration', () => {
+    star.style.top = '-10px';
+    star.style.left = Math.random() * 100 + '%';
+  });
+}
+</script>
+
+<script>
+  // Toggle menu responsive
+  const menuToggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("menu");
+
+  menuToggle.addEventListener("click", () => {
+    menu.classList.toggle("active");
+    const icon = menuToggle.querySelector("i");
+
+    // Ganti ikon antara ☰ dan ✖️
+    if (menu.classList.contains("active")) {
+      icon.classList.replace("fa-bars", "fa-times");
+    } else {
+      icon.classList.replace("fa-times", "fa-bars");
+    }
+  });
+</script>
+
+
+
+</body>
+</html>

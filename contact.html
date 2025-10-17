@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <link rel="stylesheet" href="asset/css/contact.css">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="asset/img/logo_seanspace-removebg-preview.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  
+    <div class="parent">
+        <!-- Background utama -->
+        <div class="div1"></div>
+        <!-- Navigasi kiri + ikon sosial kanan -->
+        <div class="div2">
+           <nav class="navbar">
+  <!-- Tombol hamburger (buat HP/tablet) -->
+  <div class="menu-toggle" id="menu-toggle">
+    <i class="fas fa-bars"></i>
+  </div>
+  <!-- Menu navigasi -->
+  <ul class="menu" id="menu">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="service.html">Service</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+   <!-- logo -->
+  <div class="navbar-logo">
+    <img src="asset/img/logo_seanspace-removebg-preview.png" alt="Logo">
+  </div>
+</nav>
+</div>
+
+<section class="contact-section">
+  <div class="contact-container">
+    <h2 class="contact-title">Konsultasi Sekarang</h2>
+    <p class="contact-subtitle">Hubungi kami lewat :</p>
+
+    <div class="info-box">
+      <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/6282117567075" target="_blank">+62 821-1756-7075</a></p>
+      <p><i class="fas fa-envelope"></i> <a href="mailto:shaggyseanno@gmail.com">shaggyseanno@gmail.com</a></p>
+      <p><i class="fab fa-instagram"></i> <a href="https://instagram.com/seannoshaggyhttps://www.instagram.com/seannoshggy?igsh=MWk3MXFqeWFsMnBiOQ%3D%3D&utm_source=qr" target="_blank">@seannoshaggy</a></p>
+      <p><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/seanno-shaggy-3a272626a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank">Seanno Shaggy</a></p>
+      <p><i class="fas fa-map-marker-alt"></i> Kp. Andir Desa Cukanggenteng Kab. Bandung</a></p>
+    </div>
+
+    <a href="https://wa.me/6281234567890" target="_blank" class="cta-btn">
+      <i class="fab fa-whatsapp"></i> Chat Sekarang di WhatsApp
+    </a>
+  </div>
+</section>
+
+  </div>
+   <footer class="fixed-footer">
+    <p>Copyright © 2025 Seanspace</p>
+  </footer>
+
+       
+ <script>
+const numDrops = 60; // jumlah tetesan hujan
+
+for (let i = 0; i < numDrops; i++) {
+  const drop = document.createElement('div');
+  drop.classList.add('raindrop');
+
+  // posisi horizontal acak (antara 0% - 100%)
+  drop.style.left = Math.random() * 100 + '%';
+
+  // panjang acak (10–20px)
+  const height = Math.random() * 10 + 10;
+  drop.style.height = height + 'px';
+
+  // durasi animasi acak (1.5–3 detik)
+  drop.style.animationDuration = (Math.random() * 1.5 + 1.5) + 's';
+
+  // delay acak (0–3 detik)
+  drop.style.animationDelay = Math.random() * 3 + 's';
+
+  // opacity acak biar gak seragam
+  drop.style.opacity = Math.random() * 0.5 + 0.3;
+
+  document.body.appendChild(drop);
+}
+</script>
+
+<script>
+  // Toggle menu responsive
+  const menuToggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("menu");
+
+  menuToggle.addEventListener("click", () => {
+    menu.classList.toggle("active");
+    const icon = menuToggle.querySelector("i");
+
+    // Ganti ikon antara ☰ dan ✖️
+    if (menu.classList.contains("active")) {
+      icon.classList.replace("fa-bars", "fa-times");
+    } else {
+      icon.classList.replace("fa-times", "fa-bars");
+    }
+  });
+</script>
+
+
+
+
+
+
+</body>
+</html>

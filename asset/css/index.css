@@ -1,0 +1,440 @@
+body {
+  margin: 0;
+  font-family: 'Instrument Serif', serif;
+  background-color: #005dce;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+/* ==================== BINTANG ==================== */
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle 3s infinite ease-in-out, floatDown 20s linear infinite;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+/* Kelap-kelip */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.6); }
+}
+
+/* Gerak turun lembut */    
+@keyframes floatDown {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(100vh); }
+}
+
+/* ================= GRID ================= */
+.parent {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    height: 100vh;
+}
+
+/* ================= div1 (Background) ================= */
+.div1 {
+    grid-area: 1 / 1 / 6 / 6;
+    background-size: 200% 200%;
+    animation: gradientMove 10s ease infinite;
+    animation: fadeUp 2s ease forwards; 
+}
+
+
+/* ================= div2 (Navigasi) ================= */
+.div2 {
+  grid-area: 1 / 1 / 2 / 6;
+  position: relative;
+  z-index: 10;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.92); /* agak transparan biar lembut */
+  padding: 0 50px;
+  border-radius:  55px; /* sudut bawah membulat */
+  animation: fadeClear 1s ease forwards;
+  transition: all 0.3s ease;
+  margin: 20px 40px; /* jarak atas-bawah 20px, kiri-kanan auto (tengah) */
+  width: 85%; /* biar gak mepet ke pinggir layar */
+}
+
+@keyframes fadeClear {
+  from {
+    opacity: 0;
+    filter: blur(10px);    /* awalnya burem */
+    
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);       /* jadi jelas */
+    
+  }
+}
+
+
+
+.navbar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  padding: 0;
+  margin: 0;
+  font-family: "Comic Sans MS", cursive, sans-serif;
+}
+
+.menu li a {
+  text-decoration: none;
+  color: #005dce;
+  font-weight: 500;
+  transition: 0.3s;
+  padding: 8px 15px;
+  border-radius: 8px;
+}
+
+.menu li a:hover {
+  color: #fff;
+  background: #005dce;
+}
+
+.menu li a.active {
+  color: #fff;
+  background: #005dce;
+}
+
+.navbar-logo img {
+  margin-top: 35px;
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  margin-right: -108px;
+}
+
+
+
+
+
+
+/* ================= div3 (Foto) ================= */
+.div3 {
+    grid-area: 2 / 3 / 6 / 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.div3 img {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 15px;
+    box-shadow: 10px 10px 30px rgb(255, 255, 255);
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    animation: fadeClear 2s ease forwards;
+}
+
+
+/* ================= div4 (Teks) ================= */
+.div4 {
+    grid-area: 2 / 1 / 5 / 4;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 80px;
+    color: white;
+    z-index: 2;
+    transform: translateY(-30px);
+    max-width: 600px;
+    margin-top: 50px;
+    animation: fadeUp 2s ease forwards; 
+}
+
+.div4 h2 {
+  
+    font-size: 2.8em;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+    line-height: 1.1; /* biar barisnya rapat tapi tetap enak dibaca */
+    margin-top: -5px;
+    white-space: nowrap; /* biar gak pindah ke baris bawah */
+}
+
+.div4 h2 .nama {
+    color:  #ffcc00;
+    text-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+
+
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+.div4 p {
+  font-family: 'Instrument Serif', serif;
+    font-size: 1.5em;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    margin-top: -5px;
+}
+
+.div4 button {
+    margin-top: 10px;
+    width: fit-content;
+    background:#0e00ce;
+    color:  #ffffff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 25px;
+    font-size: 1em;
+    font-family: "Comic Sans MS", cursive, sans-serif;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.div4 button:hover {
+    
+    transform: scale(1.05);
+}
+
+
+/* ================= Footer ================= */
+.footer {
+    grid-area: 6 / 1 / 7 / 6;
+    color:#fcfcfc;
+    text-align: right;
+    padding: 15px 20px;
+    font-family: "Comic Sans MS", cursive, sans-serif;
+    font-size: 0.9em;
+    z-index: 5;
+    animation: fadeUp 2s ease forwards; 
+    margin: 5px 0;
+}
+
+
+
+
+
+/* ===== TOMBOL MENU HAMBURGER ===== */
+.menu-toggle {
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+  color: #005dce;
+  transition: 0.3s;
+}
+
+.menu-toggle:hover {
+  transform: scale(1.2);
+}
+
+
+
+/* ======== RESPONSIVE NAVBAR ======== */
+@media (max-width: 900px) {
+  .navbar {
+    position: relative;
+    padding: 0 25px;
+  }
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    position: relative;
+    padding: 0 25px;
+    height: 60px;
+  }
+
+  /* Tombol hamburger muncul */
+  .menu-toggle {
+    display: block;
+  }
+
+  /* Menu utama disembunyikan dulu */
+  .menu {
+    position: fixed; /* biar nempel di layar bawah navbar */
+    top: 60px; /* turun pas di bawah navbar */
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(15px); /* efek kaca buram */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 25px 0;
+    display: none; /* disembunyikan dulu */
+    z-index: 999;
+    border-radius: 0 0 15px 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    animation: slideDown 0.3s ease;
+  }
+
+  /* Tampilkan menu ketika aktif */
+  .menu.active {
+    display: flex;
+  }
+
+  /* Animasi lembut saat muncul */
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+
+  
+}
+
+
+/* ==================== RESPONSIVE BAGIAN FOTO & TEKS ==================== */
+
+/* Tablet (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .div4 {
+    padding-left: 50px;
+    max-width: 500px;
+  }
+
+  .div4 h2 {
+    font-size: 2.2em;
+  }
+
+  .div4 p {
+    font-size: 1em;
+  }
+
+  .div3 img {
+    max-width: 300px;
+  }
+}
+
+/* ======== RESPONSIVE UNTUK TABLET & HP ======== */
+@media (max-width: 900px) {
+ 
+
+  /* Foto di atas teks */
+  .div3 {
+    order: 1;
+    margin-top: 30px;
+    margin-bottom: 50px;
+  }
+
+  .div3 img {
+    max-width: 250px;
+    width: 80%;
+    box-shadow: 5px 5px 20px rgba(255, 255, 255, 0.7);
+  }
+
+  /* Teks di bawah */
+  .div4 {
+    order: 2;
+    padding: 40px 30px 20px 30px;
+    
+    margin-top: 0px;
+    transform: none;
+     margin-top: 100px; /* 👈 beri jarak dari navbar */
+  }
+
+  .div4 h2 {
+    font-size: 2em;
+    white-space: normal; /* biar bisa turun ke baris baru */
+    line-height: 1.2;
+  }
+
+  .div4 p {
+    font-size: 1em;
+    margin-top: 5px;
+  }
+
+  .div4 button {
+    margin-top: 15px;
+  }
+
+  
+
+  /* Navbar tetap di atas, tapi rapi */
+  .div2 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 0.8em;
+    margin: 5px 0 5px;
+  }
+}
+
+/* ==================== RESPONSIVE FOOTER ==================== */
+@media (max-width: 900px) {
+  .footer {
+    font-size: 0.85em;
+    text-align: right;
+    position: relative;
+    margin: 5px 0 5px;
+   
+  }
+   .navbar-logo img {
+  margin-right: -125px;}
+}
+
+@media (max-width: 600px) {
+  .footer {
+    font-size: 0.8em;
+    line-height: 1.4;
+    margin: 5px 0 5px;
+  }
+
+  .navbar-logo img {
+  width: 250px;
+  height: 250px;
+  margin-right: -78px;
+ 
+}
+}
+
+/* ======== TAMBAHAN UNTUK HP KECIL (max-width: 600px) ======== */
+@media (max-width: 600px) {
+  .div4 h2 {
+    font-size: 1.6em;
+    
+    
+  }
+
+  .div4 p {
+    font-size: 0.95em;
+    
+  }
+ 
+  
+
+
+  .div3 img {
+    max-width: 220px;
+  }
+}
+

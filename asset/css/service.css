@@ -1,0 +1,564 @@
+body {
+  margin: 0;
+  font-family: 'Instrument Serif', serif;
+  background-color: #005dce;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  overflow: hidden;
+  
+}
+
+
+
+
+/* ================= GRID ================= */
+.parent {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  
+}
+
+
+/* ================= div1 (Background) ================= */
+.div1 {
+    grid-area: 1 / 1 / 6 / 6;
+    background-size: 200% 200%;
+    animation: gradientMove 10s ease infinite;
+    animation: fadeUp 2s ease forwards; 
+}
+
+
+/* ================= div2 (Navigasi) ================= */
+.div2 {
+  grid-area: 1 / 1 / 2 / 6;
+  position: relative;
+  z-index: 111;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.92); /* agak transparan biar lembut */
+  padding: 0 50px;
+  border-radius:  55px; /* sudut bawah membulat */
+  animation: fadeClear 1s ease forwards;
+  transition: all 0.3s ease;
+  margin: 20px 40px; /* jarak atas-bawah 20px, kiri-kanan auto (tengah) */
+  width: 85%; /* biar gak mepet ke pinggir layar */
+}
+
+@keyframes fadeClear {
+  from {
+    opacity: 0;
+    filter: blur(10px);    /* awalnya burem */
+    
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);       /* jadi jelas */
+    
+  }
+}
+
+
+
+.navbar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  padding: 0;
+  margin: 0;
+  font-family: "Comic Sans MS", cursive, sans-serif;
+}
+
+.menu li a {
+  text-decoration: none;
+  color: #005dce;
+  font-weight: 500;
+  transition: 0.3s;
+  padding: 8px 15px;
+  border-radius: 8px;
+}
+
+.menu li a:hover {
+  color: #fff;
+  background: #005dce;
+}
+
+.menu li a.active {
+  color: #fff;
+  background: #005dce;
+}
+.navbar-logo img {
+  margin-top: 35px;
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  margin-right: -108px;
+}
+
+
+
+
+/* ================= Footer ================= */
+.fixed-footer {
+  position: fixed;
+  bottom: 15px;
+  right: 20px;
+  color: #ffffff;
+  font-size: 0.85em;
+  font-family: "Comic Sans MS", cursive, sans-serif;
+  z-index: 999;
+  text-align: right;
+  opacity: 0.8;
+  animation: fadeUp 2s ease forwards;
+}
+
+@media (max-width: 600px) {
+  .footer {
+    bottom: 5px;
+    font-size: 0.8rem;
+    padding: 8px 12px;
+  }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.fixed-footer:hover {
+  opacity: 1;
+}
+
+/* ===== TOMBOL MENU HAMBURGER ===== */
+.menu-toggle {
+  display: none;
+  position: relative; /* atau fixed jika mau selalu nempel */
+  font-size: 26px;
+  cursor: pointer;
+  color: #005dce;
+  transition: 0.3s;
+  z-index: 10000; /* pastikan tetap di atas */
+
+}
+
+.menu-toggle:hover {
+  transform: scale(1.2);
+}
+
+/* ======== RESPONSIVE NAVBAR ======== */
+@media (max-width: 900px) {
+  .navbar {
+    position: relative;
+    padding: 0 25px;
+  }
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    position: relative;
+    padding: 0 25px;
+    height: 60px;
+  }
+
+  /* Tombol hamburger muncul */
+  .menu-toggle {
+    display: block;
+    z-index: 10000; /* pastikan bisa diklik di atas menu */
+  }
+
+  /* Menu utama disembunyikan dulu */
+  .menu {
+    position: fixed; /* biar nempel di layar bawah navbar */
+    top: 60px; /* turun pas di bawah navbar */
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(15px); /* efek kaca buram     */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 25px 0;
+    display: none; /* disembunyikan dulu */
+    z-index: 999;
+    border-radius: 0 0 15px 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    animation: slideDown 0.3s ease;
+  }
+
+  /* Tampilkan menu ketika aktif */
+  .menu.active {
+    display: flex;
+  }
+
+  /* Animasi lembut saat muncul */
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  
+}
+
+
+/* ==================== RESPONSIVE FOOTER ==================== */
+@media (max-width: 900px) {
+  .footer {
+    font-size: 0.85em;
+    text-align: right;
+    position: relative;
+    margin: 5px 0 5px;
+     }
+     .navbar-logo img {
+  margin-right: -125px;
+}
+
+}
+
+
+@media (max-width: 600px) {
+ .fixed-footer {
+    bottom: 15px;
+    font-size: 0.8em;
+    line-height: 1.4;
+    margin: 5px 0 5px;
+  }
+
+  .navbar-logo img {
+  width: 250px;
+  height: 250px;
+  margin-right: -78px;
+ 
+}
+}
+
+
+
+/* animasi bubble */
+/* ======== GELEMBUNG ======== */
+.bubble {
+  position: absolute;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  pointer-events: none;
+  animation-name: rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-120vh); /* lebih dari 100vh biar benar-benar hilang */
+  }
+}
+
+/* Animasi masuk */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.services-section {
+  top: -550px;
+  text-align: center;
+  padding: 100px 20px 80px;
+  color: #ffcc00;
+  position: relative;
+}
+
+.services-section h2 {
+  font-family: 'Instrument Serif', serif;
+  font-size: 2.5em;
+  margin-bottom: 40px;
+}
+
+.carousel-wrapper {
+  position: relative;
+  
+  max-width:550px;
+  margin: 0 auto;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* hide scrollbar di Firefox */
+}
+
+.carousel-wrapper::-webkit-scrollbar {
+  display: none; /* hide scrollbar di Chrome/Safari */
+}
+
+.carousel {
+  
+  display: flex;
+  gap: 20px;
+  padding: 10px;
+}
+/* ====== Service Box Super Keren ====== */
+.service-box {
+  
+  flex: 0 0 100%;
+  backdrop-filter: blur(15px);
+  border-radius: 25px;
+  padding: 45px 30px;
+  text-align: center;
+  transform: scale(0.9) rotateY(10deg);
+  opacity: 0.6;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.05);
+  transition: 
+    transform 0.6s cubic-bezier(0.19, 1, 0.22, 1),
+    opacity 0.6s ease,
+    box-shadow 0.6s ease,
+    background 0.6s ease;
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.service-box.active {
+  transform: scale(1) rotateY(0);
+  opacity: 1;
+  background: linear-gradient(
+    145deg,
+    rgba(0, 93, 206, 0.6),
+    rgba(255, 255, 255, 0.15)
+  );
+  box-shadow: 0 0 40px rgba(0, 153, 255, 0.6),
+              inset 0 0 25px rgba(255, 255, 255, 0.1);
+}
+
+/* Animasi muncul lembut */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ===== Icon Keren ===== */
+.service-box i {
+  font-size: 3em;
+  margin-bottom: 15px;
+  color: #ffcc00;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+  animation: iconPulse 2.5s infinite ease-in-out;
+}
+
+@keyframes iconPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.15); opacity: 0.85; }
+}
+
+/* ====== Text ====== */
+.service-box h3 {
+  font-size: 1.5em;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+  font-family: 'Instrument Serif', serif;
+  color: #ffcc00 !important;
+}
+
+.service-box p {
+  font-size: 1em;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+/* ====== Dots Super Glow ====== */
+.dots {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgb(255, 255, 255);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.3);
+  transition: all 0.4s ease;
+}
+
+.dot.active {
+  background:  #ffcc00 !important;
+  transform: scale(1.5);
+}
+
+/* Tombol navigasi */
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.25);
+  border: none;
+  color: #fff;
+  font-size: 1.8em;
+  cursor: pointer;
+  border-radius: 50%;
+  padding: 5px 10px;
+  backdrop-filter: blur(5px);
+  transition: background 0.3s;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.nav-btn.prev {
+  left: -60px;
+}
+
+.nav-btn.next {
+  right: -60px;
+}
+
+/* Responsif mobile */
+@media (max-width: 600px) {
+  .carousel-wrapper {
+    max-width: 320px;
+  }
+
+  .nav-btn.prev {
+    left: -40px;
+  }
+  .nav-btn.next {
+    right: -40px;
+  }
+}
+
+/* Indikator titik di bawah paragraf */
+.dots {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transition: background 0.3s, transform 0.3s;
+}
+
+ 
+/* ==== SERVICE BOX (kartu layanan) ==== */
+.service-box {
+  flex: 0 0 100%;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  border-radius: 25px;
+  padding: 50px 30px;
+  text-align: center;
+  transform: scale(0.88);
+  opacity: 0.5;
+  transition: 
+    transform 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+    opacity 0.6s ease,
+    box-shadow 0.5s ease,
+    background 0.6s ease;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    inset 2px 2px 10px rgba(255, 255, 255, 0.05),
+    0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+.service-box.active {
+  transform: scale(1);
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 0 25px rgba(255, 255, 255, 0.4),
+    inset 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.service-box i {
+  font-size: 2.8em;
+  margin-bottom: 20px;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255,255,255,0.4);
+}
+
+.service-box h3 {
+  font-size: 1.4em;
+  margin-bottom: 10px;
+  font-weight: bold;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.service-box p {
+  font-size: 0.95em;
+  line-height: 1.5;
+  color: #e9e9e9;
+  max-width: 320px;
+  margin: 0 auto;
+  transition: color 0.3s ease;
+}
+
+.service-box.active p {
+  color: #fff;
+}
+
+/* ==== DOTS (indikator titik di bawah) ==== */
+.dots {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.dot::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  top: 0;
+  left: 0;
+  transform: scale(0);
+  background: linear-gradient(90deg, #00bfff, #0077ff);
+  transition: transform 0.3s ease;
+}
+
+.dot:hover {
+  transform: scale(1.4);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Animasi berdenyut kecil untuk dot aktif */
+@keyframes pulse {
+  0%, 100% { transform: scale(1.3); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.7; }
+}
+

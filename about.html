@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>about</title>
+    <link rel="stylesheet" href="asset/css/about.css">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="asset/img/logo_seanspace-removebg-preview.png">
+
+</head>
+<body>
+    <div class="parent">
+        <!-- Background utama -->
+        <div class="div1"></div>
+        <!-- Navigasi kiri + ikon sosial kanan -->
+        <div class="div2">
+           <nav class="navbar">
+  <!-- Tombol hamburger (buat HP/tablet) -->
+  <div class="menu-toggle" id="menu-toggle">
+    <i class="fas fa-bars"></i>
+  </div>
+  <!-- Menu navigasi -->
+  <ul class="menu" id="menu">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="#" class="active">About</a></li>
+    <li><a href="service.html">Service</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+ <div class="navbar-logo">
+    <img src="asset/img/logo_seanspace-removebg-preview.png" alt="Logo">
+  </div>
+</nav>
+</div>
+
+<div class="about-container">
+  <!-- Bagian 1: Tentang Saya -->
+  <section class="tentang-saya">
+    <h2>Tentang Kami</h2>
+    <p>
+      Seanspace adalah jasa pembuatan website dan desain kreatif, berkomitmen untuk memberikan solusi digital yang inovatif dan berkualitas tinggi. Setiap proyek kami rancang dengan pendekatan yang personal untuk memahami kebutuhan, karakter, dan visi setiap klien untuk menghasilkan karya yang benar-benar merepresentasikan nilai dan citra mereka.
+    </p>
+  </section>
+
+  <!-- Bagian 2: Visi & Misi -->
+  <section class="visi-misi">
+    <div class="visi">
+      <h3>Visi</h3>
+      <p>
+        Menjadi penyedia layanan pembuatan website dan desain untuk membantu pelaku bisnis dan individu membangun identitas digital yang profesional dan berdaya saing tinggi.
+      </p>
+    </div>
+
+    <div class="misi">
+      <h3>Misi</h3>
+      <p>
+        Memberikan layanan pembuatan website yang responsif, modern, dan sesuai kebutuhan klien. Dan menghadirkan desain yang kreatif dan berkualitas tinggi untuk memperkuat branding dan citra digital pelanggan.
+      </p>
+    </div>
+  </section>
+
+</div>
+  
+ <footer class="footer">
+            <p>Copyright © 2025 Seanspace </p>
+        </footer>
+    <script>
+const numStars = 200; // jumlah total bintang
+
+for (let i = 0; i < numStars; i++) {
+  const star = document.createElement('div');
+  star.classList.add('star');
+
+  // posisi awal acak di layar
+  star.style.top = Math.random() * 100 + '%';
+  star.style.left = Math.random() * 100 + '%';
+
+  // ukuran acak
+  const size = Math.random() * 4 + 2;
+  star.style.width = size + 'px';
+  star.style.height = size + 'px';
+
+  // durasi animasi acak (supaya gak bareng semua)
+  const duration = Math.random() * 5 + 3;
+  star.style.animationDuration = duration + 's';
+
+  // delay acak
+  star.style.animationDelay = (Math.random() * 5) + 's';
+
+  // opacity acak
+  star.style.opacity = Math.random() * 0.8 + 0.3;
+
+  document.body.appendChild(star);
+
+  // ketika animasi selesai, reset ke bawah lagi (biar gak habis)
+  star.addEventListener('animationiteration', () => {
+    star.style.top = '100vh'; // mulai lagi dari bawah
+    star.style.left = Math.random() * 100 + '%';
+  });
+}
+</script>
+
+<script>
+  // Toggle menu responsive
+  const menuToggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("menu");
+
+  menuToggle.addEventListener("click", () => {
+    menu.classList.toggle("active");
+    const icon = menuToggle.querySelector("i");
+
+    // Ganti ikon antara ☰ dan ✖️
+    if (menu.classList.contains("active")) {
+      icon.classList.replace("fa-bars", "fa-times");
+    } else {
+      icon.classList.replace("fa-times", "fa-bars");
+    }
+  });
+</script>
+
+
+
+</body>
+</html>
